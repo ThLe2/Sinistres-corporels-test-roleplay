@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Roleplay IA — Premier appel d'une victime piétonne</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Nunito:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #0d2b56;
+  --navy-dark: #0a1f40;
+  --blue: #1452a3;
+  --sky: #e8f1fc;
+  --gold: #c8a96b;
+  --gold-soft: #e6d3a3;
+  --teal: #0f766e;
+  --green: #166534;
+  --green-lt: #dcfce7;
+  --red: #b91c1c;
+  --red-lt: #fee2e2;
+  --orange: #c2410c;
+  --orange-lt: #fed7aa;
+  --grey-50: #f8fafc;
+  --grey-100: #f1f5f9;
+  --grey-200: #e2e8f0;
+  --grey-300: #cbd5e1;
+  --grey-500: #64748b;
+  --grey-700: #334155;
+  --grey-900: #0f172a;
+  --bg: linear-gradient(180deg, #eef3f8 0%, #f8fafc 100%);
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--grey-900);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ─── BANDEAU ─── */
+.bandeau {
+  background: var(--red);
+  color: white;
+  text-align: center;
+  padding: 7px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+/* ─── HEADER ─── */
+.tmk-header {
+  background: white;
+  border-bottom: 4px solid var(--gold);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 12px rgba(13, 43, 86, 0.06);
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 1px;
+  box-shadow: 0 3px 10px rgba(15, 76, 129, 0.25);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.brand-tag {
+  font-size: 10.5px;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.module-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--sky);
+  color: var(--blue);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ─── ÉCRAN D'ACCUEIL ─── */
+#screen-intro {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.intro-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(13, 43, 86, 0.10);
+  overflow: hidden;
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.intro-hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  color: white;
+  padding: 36px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.intro-hero::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -60px;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(200, 169, 107, 0.18) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.intro-hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 30px;
+  font-weight: 900;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.intro-hero .sub {
+  font-size: 16px;
+  opacity: 0.92;
+  position: relative;
+}
+
+.intro-hero .badges {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.intro-body {
+  padding: 32px 40px;
+}
+
+.intro-section {
+  margin-bottom: 26px;
+}
+
+.intro-section h2 {
+  font-size: 17px;
+  color: var(--navy);
+  font-weight: 800;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.intro-section h2 .icon {
+  width: 28px;
+  height: 28px;
+  background: var(--sky);
+  color: var(--blue);
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.intro-section p {
+  color: var(--grey-700);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.intro-objectifs {
+  background: var(--grey-50);
+  border-left: 4px solid var(--gold);
+  border-radius: 10px;
+  padding: 18px 22px;
+}
+
+.intro-objectifs ul {
+  list-style: none;
+  padding: 0;
+}
+
+.intro-objectifs li {
+  padding: 6px 0 6px 26px;
+  position: relative;
+  font-size: 14px;
+}
+
+.intro-objectifs li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-weight: 800;
+}
+
+.victim-card {
+  background: linear-gradient(135deg, #fef3f2 0%, #fff7f5 100%);
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.victim-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--orange) 0%, #ea580c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 28px;
+  font-weight: 800;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(194, 65, 12, 0.3);
+}
+
+.victim-info {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.victim-info strong {
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.start-button-wrap {
+  text-align: center;
+  margin-top: 32px;
+}
+
+.btn-start {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  color: white;
+  border: none;
+  padding: 16px 40px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 8px 20px rgba(13, 43, 86, 0.25);
+  font-family: inherit;
+}
+
+.btn-start:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(13, 43, 86, 0.35);
+}
+
+/* ─── ÉCRAN ROLEPLAY ─── */
+#screen-roleplay {
+  display: none;
+  max-width: 1300px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+.roleplay-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .roleplay-grid { grid-template-columns: 1fr; }
+}
+
+/* === Colonne dialogue === */
+.dialog-panel {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(13, 43, 86, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 120px);
+  min-height: 600px;
+}
+
+.dialog-header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  color: white;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dialog-header .av {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--orange) 0%, #ea580c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.dialog-header .info {
+  flex: 1;
+}
+
+.dialog-header .name {
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.dialog-header .status {
+  font-size: 11.5px;
+  opacity: 0.85;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dialog-header .status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: #4ade80;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.progress-bar-wrap {
+  background: rgba(255,255,255,0.15);
+  height: 4px;
+  border-radius: 2px;
+  width: 80px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  background: var(--gold);
+  height: 100%;
+  width: 0%;
+  transition: width 0.4s ease;
+  border-radius: 2px;
+}
+
+/* Messages */
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scroll-behavior: smooth;
+}
+
+.messages::-webkit-scrollbar { width: 6px; }
+.messages::-webkit-scrollbar-track { background: transparent; }
+.messages::-webkit-scrollbar-thumb { background: var(--grey-300); border-radius: 3px; }
+
+.msg {
+  max-width: 85%;
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  animation: msgIn 0.4s ease;
+}
+
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.msg.client { align-self: flex-start; }
+.msg.user { align-self: flex-end; flex-direction: row-reverse; }
+
+.msg-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 12px;
+  flex-shrink: 0;
+  color: white;
+}
+
+.msg.client .msg-avatar { background: linear-gradient(135deg, var(--orange) 0%, #ea580c 100%); }
+.msg.user .msg-avatar { background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%); }
+
+.msg-bubble {
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  position: relative;
+}
+
+.msg.client .msg-bubble {
+  background: var(--grey-100);
+  color: var(--grey-900);
+  border-top-left-radius: 4px;
+}
+
+.msg.user .msg-bubble {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  color: white;
+  border-top-right-radius: 4px;
+}
+
+.msg-emotion {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.msg-emotion.inquiete { background: #fef3c7; color: #92400e; }
+.msg-emotion.emue { background: #ede9fe; color: #6d28d9; }
+.msg-emotion.anxieuse { background: #fee2e2; color: #991b1b; }
+.msg-emotion.en_colere { background: #fed7aa; color: #9a3412; }
+.msg-emotion.pressee { background: #dbeafe; color: #1e40af; }
+.msg-emotion.soulagee { background: #dcfce7; color: #166534; }
+
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: 12px 16px;
+  background: var(--grey-100);
+  border-radius: 16px;
+  border-top-left-radius: 4px;
+  width: fit-content;
+}
+
+.typing-indicator span {
+  width: 7px;
+  height: 7px;
+  background: var(--grey-500);
+  border-radius: 50%;
+  animation: typing 1.3s infinite;
+}
+
+.typing-indicator span:nth-child(2) { animation-delay: 0.15s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* Choix de réponses */
+.choices {
+  border-top: 1px solid var(--grey-200);
+  padding: 16px 20px;
+  background: var(--grey-50);
+}
+
+.choices-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--grey-500);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.choice {
+  display: block;
+  width: 100%;
+  background: white;
+  border: 2px solid var(--grey-200);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--grey-900);
+}
+
+.choice:hover {
+  border-color: var(--blue);
+  background: #f8fbfe;
+  transform: translateX(2px);
+}
+
+.choice:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.choice .choice-letter {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  background: var(--sky);
+  color: var(--blue);
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 11px;
+  line-height: 22px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+/* === Colonne coach === */
+.coach-panel {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(13, 43, 86, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 120px);
+  min-height: 600px;
+}
+
+.coach-header {
+  background: linear-gradient(135deg, var(--teal) 0%, #14b8a6 100%);
+  color: white;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.coach-header .av {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.coach-header .name {
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.coach-header .role {
+  font-size: 11.5px;
+  opacity: 0.85;
+}
+
+.coach-stats {
+  padding: 16px 22px;
+  background: var(--grey-50);
+  border-bottom: 1px solid var(--grey-200);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--grey-500);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-value.score-positive { color: var(--green); }
+.stat-value.score-neutral { color: var(--grey-700); }
+.stat-value.score-warn { color: var(--orange); }
+.stat-value.score-bad { color: var(--red); }
+
+.feedbacks {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.feedbacks::-webkit-scrollbar { width: 6px; }
+.feedbacks::-webkit-scrollbar-track { background: transparent; }
+.feedbacks::-webkit-scrollbar-thumb { background: var(--grey-300); border-radius: 3px; }
+
+.feedback-empty {
+  text-align: center;
+  color: var(--grey-500);
+  padding: 60px 30px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.feedback-empty .icon {
+  font-size: 48px;
+  margin-bottom: 14px;
+  opacity: 0.4;
+}
+
+.feedback-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  border-left: 5px solid var(--grey-300);
+  box-shadow: 0 2px 8px rgba(13, 43, 86, 0.05);
+  animation: feedbackIn 0.4s ease;
+}
+
+@keyframes feedbackIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.feedback-card.success { border-left-color: var(--green); background: var(--green-lt); }
+.feedback-card.warning { border-left-color: var(--orange); background: #fff7ed; }
+.feedback-card.error { border-left-color: var(--red); background: var(--red-lt); }
+.feedback-card.neutral { border-left-color: var(--blue); background: var(--sky); }
+
+.feedback-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.feedback-tour {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--grey-500);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.feedback-note {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.feedback-note.success { background: var(--green); color: white; }
+.feedback-note.warning { background: var(--orange); color: white; }
+.feedback-note.error { background: var(--red); color: white; }
+.feedback-note.neutral { background: var(--blue); color: white; }
+
+.feedback-message {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--grey-900);
+  margin-bottom: 10px;
+}
+
+.feedback-astuce {
+  background: rgba(255,255,255,0.6);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--grey-700);
+  border-left: 3px solid var(--gold);
+}
+
+.feedback-astuce strong {
+  color: var(--navy);
+  font-weight: 800;
+}
+
+/* ─── ÉCRAN FINAL ─── */
+#screen-final {
+  display: none;
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.final-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(13, 43, 86, 0.10);
+  overflow: hidden;
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.final-hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  color: white;
+  padding: 36px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.final-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(200, 169, 107, 0.2) 0%, transparent 70%);
+}
+
+.final-hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 900;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.final-hero .sub {
+  font-size: 15px;
+  opacity: 0.9;
+  position: relative;
+}
+
+.score-display {
+  background: var(--grey-50);
+  padding: 36px 40px;
+  text-align: center;
+  border-bottom: 1px solid var(--grey-200);
+}
+
+.score-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin-bottom: 16px;
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+.score-circle.excellent { background: linear-gradient(135deg, var(--green), #22c55e); }
+.score-circle.good { background: linear-gradient(135deg, var(--blue), #3b82f6); }
+.score-circle.average { background: linear-gradient(135deg, var(--orange), #f97316); }
+.score-circle.low { background: linear-gradient(135deg, var(--red), #ef4444); }
+
+.score-circle .value {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.score-circle .total {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-top: 4px;
+}
+
+.score-display h2 {
+  font-size: 20px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.score-display p {
+  color: var(--grey-700);
+  font-size: 14.5px;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.transcript {
+  padding: 30px 40px;
+}
+
+.transcript h3 {
+  font-size: 18px;
+  color: var(--navy);
+  margin-bottom: 18px;
+}
+
+.transcript-item {
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  border-left: 4px solid var(--grey-300);
+  background: var(--grey-50);
+}
+
+.transcript-item.success { border-left-color: var(--green); background: var(--green-lt); }
+.transcript-item.warning { border-left-color: var(--orange); background: #fff7ed; }
+.transcript-item.error { border-left-color: var(--red); background: var(--red-lt); }
+.transcript-item.neutral { border-left-color: var(--blue); background: var(--sky); }
+
+.transcript-tour {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--grey-500);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.transcript-question {
+  font-size: 13px;
+  color: var(--grey-700);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+.transcript-response {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.transcript-feedback {
+  font-size: 12.5px;
+  color: var(--grey-700);
+  line-height: 1.5;
+}
+
+.final-actions {
+  padding: 24px 40px 36px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  border-top: 1px solid var(--grey-200);
+}
+
+.btn-action {
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.btn-action.primary {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(13, 43, 86, 0.25);
+}
+
+.btn-action.primary:hover { transform: translateY(-1px); }
+
+.btn-action.secondary {
+  background: var(--grey-100);
+  color: var(--navy);
+  border: 1px solid var(--grey-200);
+}
+
+.btn-action.secondary:hover { background: var(--grey-200); }
+
+/* ─── PRINT (PDF EXPORT) ─── */
+@media print {
+  @page { size: A4; margin: 12mm 14mm 14mm 14mm; }
+  body { background: white !important; }
+  .bandeau, .tmk-header, .final-actions { display: none !important; }
+  #screen-final { margin: 0; padding: 0; max-width: 100%; }
+  .final-card { box-shadow: none; border-radius: 0; }
+  .final-hero {
+    background: var(--navy) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    padding: 20px 30px;
+  }
+  .final-hero h1 { font-size: 18pt; }
+  .score-circle, .transcript-item, .feedback-note {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .transcript-item { page-break-inside: avoid; }
+}
+
+/* ─── FOOTER ─── */
+.tmk-footer {
+  text-align: center;
+  padding: 24px 16px;
+  font-size: 13px;
+  color: var(--grey-500);
+}
+</style>
+</head>
+<body>
+
+<div class="bandeau">Roleplay pédagogique — Personnages et situation fictifs</div>
+
+<div class="tmk-header">
+  <div class="brand-block">
+    <div class="brand-logo">TMK</div>
+    <div class="brand-text">
+      <span class="brand-name">TMK Performances</span>
+      <span class="brand-tag">Roleplay IA • Sinistres corporels</span>
+    </div>
+  </div>
+  <div class="module-badge">🎭 Niveau intermédiaire</div>
+</div>
+
+<!-- ═══════ ÉCRAN 1 : ACCUEIL ═══════ -->
+<div id="screen-intro">
+  <div class="intro-card">
+    <div class="intro-hero">
+      <h1>Premier appel d'une victime piétonne</h1>
+      <p class="sub">Mme Françoise LEFEBVRE — accueil et déclaration de sinistre</p>
+      <div class="badges">
+        <span class="hero-chip">⏱ 10 à 15 minutes</span>
+        <span class="hero-chip">🎯 Niveau intermédiaire</span>
+        <span class="hero-chip">🤖 Coach IA en temps réel</span>
+      </div>
+    </div>
+
+    <div class="intro-body">
+      <div class="intro-section">
+        <h2><span class="icon">🎬</span> Le contexte</h2>
+        <p id="intro-contexte"></p>
+      </div>
+
+      <div class="intro-section">
+        <h2><span class="icon">📞</span> La situation d'appel</h2>
+        <p id="intro-situation"></p>
+      </div>
+
+      <div class="intro-section">
+        <h2><span class="icon">👤</span> Votre interlocutrice</h2>
+        <div class="victim-card">
+          <div class="victim-avatar">FL</div>
+          <div class="victim-info" id="intro-victime"></div>
+        </div>
+      </div>
+
+      <div class="intro-section">
+        <h2><span class="icon">🎯</span> Vos objectifs pédagogiques</h2>
+        <div class="intro-objectifs">
+          <ul id="intro-objectifs"></ul>
+        </div>
+      </div>
+
+      <div class="start-button-wrap">
+        <button class="btn-start" onclick="demarrer()">▶ Démarrer le roleplay</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ ÉCRAN 2 : ROLEPLAY ═══════ -->
+<div id="screen-roleplay">
+  <div class="roleplay-grid">
+
+    <!-- Panneau dialogue -->
+    <div class="dialog-panel">
+      <div class="dialog-header">
+        <div class="av">FL</div>
+        <div class="info">
+          <div class="name">Mme Françoise LEFEBVRE</div>
+          <div class="status">En ligne • Appel en cours</div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="messages" id="messages"></div>
+
+      <div class="choices" id="choicesPanel" style="display:none;">
+        <div class="choices-label">💬 Comment répondez-vous ?</div>
+        <div id="choicesList"></div>
+      </div>
+    </div>
+
+    <!-- Panneau coach -->
+    <div class="coach-panel">
+      <div class="coach-header">
+        <div class="av">🤖</div>
+        <div class="info">
+          <div class="name">Coach IA</div>
+          <div class="role">Analyse en temps réel de vos réponses</div>
+        </div>
+      </div>
+
+      <div class="coach-stats">
+        <div class="stat">
+          <div class="stat-label">Tour</div>
+          <div class="stat-value" id="statTour">0/6</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Score</div>
+          <div class="stat-value" id="statScore">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Posture</div>
+          <div class="stat-value" id="statPosture">—</div>
+        </div>
+      </div>
+
+      <div class="feedbacks" id="feedbacks">
+        <div class="feedback-empty">
+          <div class="icon">🎧</div>
+          <p>Le coach IA analysera chacune de vos réponses ici, avec un retour pédagogique immédiat et des conseils pour progresser.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════ ÉCRAN 3 : BILAN FINAL ═══════ -->
+<div id="screen-final">
+  <div class="final-card">
+    <div class="final-hero">
+      <h1>🎯 Bilan de votre roleplay</h1>
+      <p class="sub">Premier appel d'une victime piétonne — Mme LEFEBVRE</p>
+    </div>
+
+    <div class="score-display">
+      <div class="score-circle" id="finalScoreCircle">
+        <div class="value" id="finalScoreValue">—</div>
+        <div class="total">/ 20</div>
+      </div>
+      <h2 id="finalAppreciationTitle">—</h2>
+      <p id="finalAppreciationText">—</p>
+    </div>
+
+    <div class="transcript">
+      <h3>📋 Transcript détaillé de votre session</h3>
+      <div id="finalTranscript"></div>
+    </div>
+
+    <div class="final-actions">
+      <button class="btn-action primary" onclick="exporterPDF()">📄 Télécharger en PDF</button>
+      <button class="btn-action secondary" onclick="recommencer()">↻ Refaire le roleplay</button>
+    </div>
+  </div>
+</div>
+
+<div class="tmk-footer">
+  TMK Performances — Roleplay pédagogique • Document fictif à usage de formation
+</div>
+
+<script>
+/**
+ * Scénario : "Premier appel d'une victime piétonne"
+ * Niveau : Intermédiaire — Mme LEFEBVRE est inquiète et pose des questions
+ *
+ * Structure :
+ *   - Chaque "tour" présente une réplique du CLIENT et 3-4 réponses possibles du STAGIAIRE
+ *   - Chaque réponse a un score (-2 à +2) et un feedback pédagogique du COACH
+ *   - Selon la réponse choisie, on enchaîne sur un tour suivant adapté
+ */
+
+const SCENARIO = {
+  meta: {
+    titre: "Premier appel d'une victime piétonne",
+    sousTitre: "Mme Françoise LEFEBVRE — accueil et déclaration de sinistre",
+    niveau: "Intermédiaire",
+    duree: "10 à 15 minutes",
+    objectifs: [
+      "Adopter une posture d'écoute active et d'empathie dès les premiers mots",
+      "Recueillir les informations essentielles sans brusquer la victime",
+      "Rassurer sur le régime d'indemnisation (loi Badinter) et les prochaines étapes",
+      "Éviter les écueils : minimisation, jargon excessif, promesses chiffrées prématurées"
+    ]
+  },
+
+  contexte: {
+    poste: "Vous êtes gestionnaire de sinistres corporels chez ASSURÉCLAIR.",
+    appel: "Vous décrochez le téléphone. À l'autre bout, Mme Françoise LEFEBVRE, 62 ans, retraitée, qui vient d'être victime d'un accident de la circulation. Elle a été renversée par un véhicule de votre assuré il y a trois jours, alors qu'elle traversait sur un passage piéton à Lille.",
+    situation: "Elle sort de l'hôpital où elle a subi une opération du fémur. Elle vous appelle depuis chez sa fille car elle ne peut pas encore rentrer seule chez elle. Elle est inquiète, parle vite, et alterne entre récit factuel et émotion.",
+    victime: {
+      nom: "Mme Françoise LEFEBVRE",
+      age: "62 ans",
+      profession: "Retraitée (ancienne aide-soignante)",
+      blessures: "Fracture du fémur gauche (clou Gamma posé), traumatisme crânien léger, multiples contusions",
+      itt: "120 jours",
+      etatEsprit: "Inquiète, fatiguée, en colère contre le conducteur, peur des démarches administratives"
+    }
+  },
+
+  // ─────────────────────────────────────────────────────────
+  // ARBRE DE DIALOGUE
+  // ─────────────────────────────────────────────────────────
+  tours: {
+
+    // ═══ TOUR 1 — L'OUVERTURE ═══
+    "T1": {
+      client: {
+        nom: "Mme LEFEBVRE",
+        emotion: "inquiete",
+        texte: "Allô ? Bonjour, je… c'est bien le service des sinistres ? Je vous appelle parce que j'ai eu un accident il y a trois jours, j'ai été renversée par une voiture, et… enfin, je sors de l'hôpital et je ne sais pas trop quoi faire. On m'a dit qu'il fallait vous appeler."
+      },
+      reponses: [
+        {
+          id: "T1-A",
+          texte: "Bonjour Madame, c'est bien le service. Pouvez-vous me donner votre numéro de contrat s'il vous plaît, que je retrouve votre dossier ?",
+          score: -1,
+          tags: ["administratif"],
+          feedback: {
+            note: "À retravailler",
+            type: "warning",
+            message: "L'accueil est trop administratif. Avant d'aller chercher un dossier, il faut d'abord poser un cadre humain : vous parlez à une personne qui sort d'hospitalisation et qui ne sait pas par où commencer.",
+            astuce: "Commencez toujours par accuser réception de la situation : « Vous avez bien fait d'appeler », « Je vais vous accompagner ». Le numéro de contrat viendra plus tard."
+          },
+          suivant: "T2"
+        },
+        {
+          id: "T1-B",
+          texte: "Bonjour Madame LEFEBVRE. Je vous remercie de votre appel. Avant tout, comment allez-vous depuis votre sortie d'hôpital ?",
+          score: 2,
+          tags: ["empathie", "ouverture"],
+          feedback: {
+            note: "Excellent",
+            type: "success",
+            message: "Posture parfaite. Vous accusez réception de l'appel, vous personnalisez immédiatement (en utilisant son nom) et vous ouvrez sur l'état de la personne avant les démarches. Cela rassure et établit un climat de confiance.",
+            astuce: "Cette ouverture en moins de 15 secondes conditionne toute la suite de l'entretien. Maintenez cette posture."
+          },
+          suivant: "T2"
+        },
+        {
+          id: "T1-C",
+          texte: "Oui c'est bien ici. Vous êtes assurée chez nous ?",
+          score: -2,
+          tags: ["froid", "administratif"],
+          feedback: {
+            note: "À éviter",
+            type: "error",
+            message: "Réponse très froide et techniquement inexacte. Mme LEFEBVRE est victime du conducteur de votre assuré : ce n'est pas elle qui est cliente chez vous. Lui demander si elle « est assurée chez nous » trahit une mauvaise compréhension du dossier.",
+            astuce: "Rappel : sous la loi Badinter, vous indemnisez les tiers victimes de votre assuré. Le contrat est celui du responsable, pas celui de la victime."
+          },
+          suivant: "T2"
+        }
+      ]
+    },
+
+    // ═══ TOUR 2 — LE RÉCIT ═══
+    "T2": {
+      client: {
+        nom: "Mme LEFEBVRE",
+        emotion: "emue",
+        texte: "Oh… ça va comme ça peut. J'ai mal partout. On m'a opérée du fémur, j'ai un clou maintenant. Je suis chez ma fille parce que je ne peux pas rentrer seule chez moi… Vous savez, je traversais sur le passage piéton, le bonhomme était vert, et puis cette voiture est arrivée et… (silence) Je ne comprends pas ce qui m'arrive, j'ai 62 ans, j'avais ma vie tranquille."
+      },
+      reponses: [
+        {
+          id: "T2-A",
+          texte: "Je comprends Madame. Prenez votre temps. Ce que vous traversez est éprouvant, et il est normal d'être bouleversée. Sachez que je suis là pour vous accompagner dans toutes les démarches.",
+          score: 2,
+          tags: ["empathie", "rassurance"],
+          feedback: {
+            note: "Excellent",
+            type: "success",
+            message: "Vous reconnaissez explicitement la difficulté de la situation, vous validez son émotion (« il est normal d'être bouleversée »), et vous vous positionnez en accompagnant. Trois bons réflexes en une phrase.",
+            astuce: "L'écoute active dans les premiers échanges est un investissement : la victime sera ensuite plus disponible pour donner les informations factuelles dont vous avez besoin."
+          },
+          suivant: "T3"
+        },
+        {
+          id: "T2-B",
+          texte: "Oui, c'est dommage. Bon, est-ce que vous avez le numéro d'immatriculation du véhicule qui vous a percutée ?",
+          score: -2,
+          tags: ["minimisation", "froid"],
+          feedback: {
+            note: "À éviter",
+            type: "error",
+            message: "« C'est dommage » minimise considérablement la situation : Mme LEFEBVRE évoque une opération chirurgicale, des douleurs, l'incapacité de rentrer chez elle, et un bouleversement de vie. Enchaîner sur une question administrative est ressenti comme une absence d'écoute.",
+            astuce: "Bannissez les expressions de minimisation : « c'est dommage », « ce n'est pas si grave », « ça arrive », « vous n'êtes pas la première »."
+          },
+          suivant: "T3"
+        },
+        {
+          id: "T2-C",
+          texte: "Ne vous inquiétez pas Madame, vous allez être indemnisée à 100%, j'en fais mon affaire personnelle.",
+          score: -1,
+          tags: ["promesse_premature"],
+          feedback: {
+            note: "À retravailler",
+            type: "warning",
+            message: "L'intention est bonne (rassurer), mais la promesse est imprudente. Vous ne pouvez pas garantir un montant ni un pourcentage avant l'expertise médicale, l'évaluation des préjudices et la consolidation. Une promesse non tenue casse la confiance.",
+            astuce: "Préférez : « Vous bénéficiez d'un régime de protection très favorable en tant que piétonne. Nous allons évaluer ensemble vos préjudices avec rigueur. »"
+          },
+          suivant: "T3"
+        },
+        {
+          id: "T2-D",
+          texte: "Je vous entends Madame. Le passage piéton avec le feu vert pour vous : c'est un point important pour votre dossier. Mais avant d'en parler, dites-moi d'abord comment vous allez, et si vous êtes bien entourée chez votre fille.",
+          score: 2,
+          tags: ["empathie", "ecoute_active"],
+          feedback: {
+            note: "Excellent",
+            type: "success",
+            message: "Très subtil : vous reconnaissez avoir entendu un élément factuel important (qui rassurera la victime sur sa position juridique) tout en repositionnant immédiatement la conversation sur l'humain. C'est la marque d'un gestionnaire expérimenté.",
+            astuce: "Le mot « entendre » plutôt que « comprendre » est plus juste : vous ne pouvez pas réellement comprendre ce qu'elle vit, mais vous l'entendez."
+          },
+          suivant: "T3"
+        }
+      ]
+    },
+
+    // ═══ TOUR 3 — L'INQUIÉTUDE FINANCIÈRE ═══
+    "T3": {
+      client: {
+        nom: "Mme LEFEBVRE",
+        emotion: "anxieuse",
+        texte: "Merci… Vous savez, ce qui m'inquiète aussi, c'est que je vais avoir besoin d'aide à la maison pendant longtemps, on m'a dit au moins trois mois avant de pouvoir remarcher correctement. Et puis il y a les frais d'hôpital, l'ambulance, les médicaments… Je suis retraitée, j'ai pas un gros budget. Est-ce que tout ça va être pris en charge ?"
+      },
+      reponses: [
+        {
+          id: "T3-A",
+          texte: "Oui, tout sera remboursé intégralement, ne vous inquiétez pas.",
+          score: -1,
+          tags: ["promesse_premature", "imprecis"],
+          feedback: {
+            note: "À retravailler",
+            type: "warning",
+            message: "Réponse rassurante mais imprécise. « Tout » est trop vague et peut créer des malentendus (les frais funéraires d'un proche ? le manque à gagner d'une activité bénévole ? un appartement à adapter ?). Restez précis sur ce qui relève de l'indemnisation Badinter.",
+            astuce: "Dites plutôt : « Les préjudices liés à l'accident — frais médicaux restés à votre charge, aide humaine, souffrances endurées — sont indemnisables au titre de la loi Badinter. Nous allons les évaluer un par un. »"
+          },
+          suivant: "T4"
+        },
+        {
+          id: "T3-B",
+          texte: "Madame LEFEBVRE, je comprends votre inquiétude. En tant que piétonne sur un passage protégé, vous bénéficiez d'une protection très favorable au titre de la loi du 5 juillet 1985. Vos frais médicaux restant à charge, l'aide à domicile, et les autres conséquences de l'accident sont indemnisables. Nous allons les évaluer ensemble, poste par poste.",
+          score: 2,
+          tags: ["pedagogique", "precis", "rassurance"],
+          feedback: {
+            note: "Excellent",
+            type: "success",
+            message: "Réponse exemplaire : vous nommez le cadre juridique sans en faire trop (la loi du 5 juillet 1985 est connue du grand public sous le nom « loi Badinter »), vous donnez un horizon clair (« évaluer ensemble »), et vous restez précis sans promettre de chiffres.",
+            astuce: "Le « poste par poste » est rassurant : il montre une méthode, donc une compétence. C'est exactement le rôle pédagogique du gestionnaire."
+          },
+          suivant: "T4"
+        },
+        {
+          id: "T3-C",
+          texte: "Pour ces questions précises, il faudra attendre la consolidation de votre état de santé, qui pourra prendre plusieurs mois voire années. Nous évaluerons ensuite vos préjudices selon la nomenclature Dintilhac.",
+          score: 0,
+          tags: ["jargon", "froid"],
+          feedback: {
+            note: "Correct mais améliorable",
+            type: "neutral",
+            message: "L'information est juste, mais le vocabulaire est trop technique pour quelqu'un qui n'est pas du métier. « Consolidation » et surtout « nomenclature Dintilhac » sont incompréhensibles pour Mme LEFEBVRE. De plus, parler de « plusieurs années » à ce stade est anxiogène.",
+            astuce: "Adaptez votre vocabulaire à votre interlocuteur. Vous pouvez expliquer la consolidation simplement : « le moment où votre état est stabilisé »."
+          },
+          suivant: "T4"
+        },
+        {
+          id: "T3-D",
+          texte: "Bien sûr, c'est une vraie préoccupation. Je vais d'ailleurs vous proposer rapidement une avance financière — ce qu'on appelle une provision — pour couvrir les frais immédiats, sans attendre l'évaluation complète de votre dossier. Nous reparlerons des aides à domicile et des autres frais en détail. Cela vous va ?",
+          score: 2,
+          tags: ["proactif", "concret", "rassurance"],
+          feedback: {
+            note: "Excellent",
+            type: "success",
+            message: "Vous anticipez le besoin pratique (l'argent immédiat) en évoquant la provision, qui est précisément l'outil prévu par la loi (article L.211-9 du Code des assurances : offre provisionnelle dans les 8 mois). Vous expliquez le mot « provision » et vous demandez son accord — c'est une posture partenaire, pas surplombante.",
+            astuce: "Le « cela vous va ? » final est une vraie marque de respect. Évitez le « OK ? » trop familier."
+          },
+          suivant: "T4"
+        }
+      ]
+    },
+
+    // ═══ TOUR 4 — LA QUESTION QUI FÂCHE ═══
+    "T4": {
+      client: {
+        nom: "Mme LEFEBVRE",
+        emotion: "en_colere",
+        texte: "Et le conducteur ? Qu'est-ce qu'il devient, lui ? Parce qu'il roulait n'importe comment, il ne m'a même pas vue ! Est-ce qu'il va être puni ? Et pourquoi c'est moi qui dois faire toutes ces démarches alors que c'est lui qui m'a renversée ?"
+      },
+      reponses: [
+        {
+          id: "T4-A",
+          texte: "Madame, le conducteur fera l'objet d'une procédure judiciaire séparée par le parquet. Ce n'est pas notre rôle. Nous, nous nous occupons uniquement de votre indemnisation civile.",
+          score: 0,
+          tags: ["correct", "froid"],
+          feedback: {
+            note: "Correct mais améliorable",
+            type: "neutral",
+            message: "L'information est exacte (le pénal et le civil sont indépendants), mais la formulation « ce n'est pas notre rôle » peut être ressentie comme un désengagement. Mme LEFEBVRE a besoin de se sentir prise en charge globalement, même si vous ne traitez que le civil.",
+            astuce: "Reformulez : « Le pénal est traité par la justice, indépendamment de votre dossier d'indemnisation. Mais c'est précisément pour vous éviter d'attendre que la loi a prévu notre intervention rapide. »"
+          },
+          suivant: "T5"
+        },
+        {
+          id: "T4-B",
+          texte: "Votre colère est totalement légitime, Madame. Sachez que la loi a justement été pensée pour que vous, victime, n'ayez pas à subir une procédure longue et complexe. C'est pour cela que c'est nous qui venons vers vous, et que nous avons des délais stricts à respecter pour vous présenter une offre. Quant au conducteur, il fera l'objet d'une procédure judiciaire séparée, indépendante de votre indemnisation.",
+          score: 2,
+          tags: ["empathie", "pedagogique", "rassurance"],
+          feedback: {
+            note: "Excellent",
+            type: "success",
+            message: "Vous validez l'émotion (« totalement légitime ») avant de répondre sur le fond. Vous expliquez le sens de la loi (la victime est au centre, pas à la périphérie). Vous distinguez clairement civil et pénal. C'est de la pédagogie juridique humaine.",
+            astuce: "L'évocation des « délais stricts » a une vertu cachée : elle montre à la victime que VOUS êtes contraint, ce qui inverse le rapport de pouvoir perçu."
+          },
+          suivant: "T5"
+        },
+        {
+          id: "T4-C",
+          texte: "Ne vous fâchez pas Madame, ça n'arrangera rien. Le mieux est de se concentrer sur votre dossier d'indemnisation.",
+          score: -2,
+          tags: ["devalorisation"],
+          feedback: {
+            note: "À éviter",
+            type: "error",
+            message: "« Ne vous fâchez pas » est une dévalorisation directe de l'émotion. Mme LEFEBVRE A LE DROIT d'être en colère : on l'a renversée alors qu'elle traversait correctement. Lui dire que ça « n'arrangera rien » revient à lui demander de se taire.",
+            astuce: "Ne demandez JAMAIS à une victime de moduler ses émotions. Validez-les, et orientez ensuite vers l'action constructive."
+          },
+          suivant: "T5"
+        },
+        {
+          id: "T4-D",
+          texte: "Le conducteur sera jugé selon les conclusions du procès-verbal. De notre côté, nous avons l'obligation légale de vous présenter une offre d'indemnisation dans les 8 mois suivant l'accident. Vous n'avez pas à courir derrière votre indemnisation — c'est nous qui venons vers vous.",
+          score: 1,
+          tags: ["pedagogique", "factuel"],
+          feedback: {
+            note: "Bien",
+            type: "success",
+            message: "Réponse correcte et pédagogique sur le fond. Il manque juste la validation explicite de la colère de Mme LEFEBVRE en ouverture, qui aurait porté la réponse à un niveau supérieur.",
+            astuce: "Avant de donner une information factuelle à une personne en colère, prenez 5 secondes pour reconnaître l'émotion. Cela double l'impact du message."
+          },
+          suivant: "T5"
+        }
+      ]
+    },
+
+    // ═══ TOUR 5 — LA DEMANDE PRESSANTE ═══
+    "T5": {
+      client: {
+        nom: "Mme LEFEBVRE",
+        emotion: "pressee",
+        texte: "Bon, et alors maintenant, qu'est-ce que je dois faire concrètement ? Parce que je ne sais pas par où commencer. Vous voulez quoi comme papiers ? Et combien de temps tout ça va prendre ?"
+      },
+      reponses: [
+        {
+          id: "T5-A",
+          texte: "Voici ce que je vous propose, Madame LEFEBVRE. Premièrement, je vais vous adresser ce jour un courrier qui détaille tout ce dont nous aurons besoin et explique chaque étape. Deuxièmement, dans la semaine, je vous ferai parvenir une provision financière. Troisièmement, je désignerai un médecin-expert qui vous contactera. Et bien sûr, je reste votre interlocuteur direct : voici mon nom et mon numéro pour toute question.",
+          score: 2,
+          tags: ["structure", "concret", "engagement"],
+          feedback: {
+            note: "Excellent",
+            type: "success",
+            message: "Vous structurez en 3 points clairs et chiffrés (« ce jour », « dans la semaine »), vous donnez des engagements concrets, et vous personnalisez la relation (interlocuteur unique). C'est la conclusion idéale d'un premier appel.",
+            astuce: "Le « voici ce que je vous propose » donne du contrôle à la victime. Évitez « voici ce que vous devez faire » qui est descendant."
+          },
+          suivant: "T6"
+        },
+        {
+          id: "T5-B",
+          texte: "Il me faudrait votre certificat médical initial, le procès-verbal de police, vos justificatifs de frais, vos coordonnées bancaires, une copie de votre pièce d'identité, et l'attestation de pension de la CNAV. Vous m'envoyez tout ça par courrier dès que possible.",
+          score: -1,
+          tags: ["liste_brute", "froid"],
+          feedback: {
+            note: "À retravailler",
+            type: "warning",
+            message: "La liste est techniquement complète, mais elle est jetée brutalement à une personne fragilisée qui ne sait pas par où commencer. Le ton injonctif (« vous m'envoyez ») est froid. Et vous ne donnez aucun délai sur ce que vous, vous allez faire.",
+            astuce: "Engagez-vous AVANT de demander quelque chose. La règle : 1 engagement de votre part = 1 demande à la victime."
+          },
+          suivant: "T6"
+        },
+        {
+          id: "T5-C",
+          texte: "Tout ça peut prendre du temps, vous savez. Comptez plusieurs mois, parfois plus d'un an. Soyez patiente.",
+          score: -2,
+          tags: ["decourageant", "vague"],
+          feedback: {
+            note: "À éviter",
+            type: "error",
+            message: "Réponse décourageante et imprécise, qui ne répond pas à la question (« qu'est-ce que je dois faire concrètement ? »). « Soyez patiente » est paternaliste. Vous transformez son inquiétude légitime en sentiment d'abandon.",
+            astuce: "Même quand les délais sont longs, structurez-les en étapes courtes : « Dans 8 jours… puis dans 2 mois… ». Cela rend l'attente supportable."
+          },
+          suivant: "T6"
+        }
+      ]
+    },
+
+    // ═══ TOUR 6 — CLÔTURE DE L'ENTRETIEN ═══
+    "T6": {
+      client: {
+        nom: "Mme LEFEBVRE",
+        emotion: "soulagee",
+        texte: "Merci, vraiment. Je me sens un peu mieux après cet appel. J'avais tellement peur d'être seule face à tout ça. Au revoir Monsieur/Madame."
+      },
+      reponses: [
+        {
+          id: "T6-A",
+          texte: "Au revoir Madame LEFEBVRE. Prenez soin de vous, et rappelez-moi sans hésitation si vous avez la moindre question.",
+          score: 2,
+          tags: ["humain", "engagement"],
+          feedback: {
+            note: "Excellent",
+            type: "success",
+            message: "Clôture parfaite : personnalisée, humaine, avec une porte ouverte. C'est sur cette dernière phrase que la victime se souviendra de votre échange.",
+            astuce: "« Prenez soin de vous » est une formule qui dépasse le cadre commercial sans être déplacée. Elle marque la fin d'un échange humain réussi."
+          },
+          suivant: null  // Fin du scénario
+        },
+        {
+          id: "T6-B",
+          texte: "Au revoir. Je vous envoie le courrier dans la journée.",
+          score: 0,
+          tags: ["sec", "minimal"],
+          feedback: {
+            note: "Correct mais améliorable",
+            type: "neutral",
+            message: "Réponse courte et factuelle, qui contraste avec la chaleur de la clôture de Mme LEFEBVRE. Elle vient de vous remercier sincèrement — vous gagneriez à le reconnaître.",
+            astuce: "Une clôture chaleureuse coûte 5 secondes et laisse une trace durable. Investissez ces secondes."
+          },
+          suivant: null
+        },
+        {
+          id: "T6-C",
+          texte: "Merci à vous Madame, c'est gentil. C'est notre métier. Au revoir.",
+          score: 1,
+          tags: ["humain"],
+          feedback: {
+            note: "Bien",
+            type: "success",
+            message: "Bonne clôture, humaine et modeste. Le « c'est notre métier » est juste mais peut un peu réduire la portée de la relation que vous avez construite.",
+            astuce: "Vous pouvez compléter par une formule d'engagement : « Et n'hésitez pas à me rappeler quand vous voulez. »"
+          },
+          suivant: null
+        }
+      ]
+    }
+  }
+};
+
+</script>
+<script>
+// ─────────────────────────────────────────────────────────────
+// ÉTAT GLOBAL
+// ─────────────────────────────────────────────────────────────
+let etatRoleplay = {
+  tourActuel: null,
+  reponses: [],         // { tour, choixId, score, feedback, ... }
+  scoreTotal: 0,
+  scoreMax: 0,
+  pdfDejaGenere: false,
+};
+
+// ─────────────────────────────────────────────────────────────
+// HYDRATATION DE L'ACCUEIL
+// ─────────────────────────────────────────────────────────────
+function hydraterAccueil() {
+  document.getElementById('intro-contexte').textContent = SCENARIO.contexte.poste + ' ' + SCENARIO.contexte.appel;
+  document.getElementById('intro-situation').textContent = SCENARIO.contexte.situation;
+
+  const v = SCENARIO.contexte.victime;
+  document.getElementById('intro-victime').innerHTML = `
+    <strong>${v.nom}</strong>, ${v.age} — ${v.profession}<br>
+    <strong>Blessures :</strong> ${v.blessures}<br>
+    <strong>ITT :</strong> ${v.itt}<br>
+    <strong>État d'esprit :</strong> ${v.etatEsprit}
+  `;
+
+  const ulObj = document.getElementById('intro-objectifs');
+  SCENARIO.meta.objectifs.forEach(obj => {
+    const li = document.createElement('li');
+    li.textContent = obj;
+    ulObj.appendChild(li);
+  });
+}
+
+// ─────────────────────────────────────────────────────────────
+// DÉMARRAGE
+// ─────────────────────────────────────────────────────────────
+function demarrer() {
+  document.getElementById('screen-intro').style.display = 'none';
+  document.getElementById('screen-roleplay').style.display = 'block';
+  etatRoleplay.tourActuel = 'T1';
+  etatRoleplay.reponses = [];
+  etatRoleplay.scoreTotal = 0;
+  etatRoleplay.scoreMax = 0;
+  document.getElementById('messages').innerHTML = '';
+  document.getElementById('feedbacks').innerHTML = '';
+  afficherTour('T1');
+}
+
+// ─────────────────────────────────────────────────────────────
+// AFFICHAGE D'UN TOUR
+// ─────────────────────────────────────────────────────────────
+function afficherTour(tourId) {
+  const tour = SCENARIO.tours[tourId];
+  if (!tour) return;
+
+  // Cacher le panneau de choix le temps de la "frappe"
+  document.getElementById('choicesPanel').style.display = 'none';
+
+  // Indicateur "en train d'écrire"
+  const messagesDiv = document.getElementById('messages');
+  const typing = document.createElement('div');
+  typing.className = 'msg client';
+  typing.innerHTML = `
+    <div class="msg-avatar">FL</div>
+    <div class="typing-indicator"><span></span><span></span><span></span></div>
+  `;
+  messagesDiv.appendChild(typing);
+  messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+  // Après un petit délai, afficher la réplique du client
+  setTimeout(() => {
+    typing.remove();
+    const msg = document.createElement('div');
+    msg.className = 'msg client';
+    msg.innerHTML = `
+      <div class="msg-avatar">FL</div>
+      <div class="msg-bubble">
+        <span class="msg-emotion ${tour.client.emotion}">${formaterEmotion(tour.client.emotion)}</span>
+        <div>${tour.client.texte}</div>
+      </div>
+    `;
+    messagesDiv.appendChild(msg);
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+    // Afficher les choix de réponses
+    setTimeout(() => afficherChoix(tour, tourId), 300);
+  }, 1200);
+}
+
+function formaterEmotion(em) {
+  const labels = {
+    inquiete: '⚠ inquiète',
+    emue: '💧 émue',
+    anxieuse: '😟 anxieuse',
+    en_colere: '😠 en colère',
+    pressee: '⏱ pressée',
+    soulagee: '😊 soulagée'
+  };
+  return labels[em] || em;
+}
+
+function afficherChoix(tour, tourId) {
+  const panel = document.getElementById('choicesPanel');
+  const list = document.getElementById('choicesList');
+  list.innerHTML = '';
+
+  tour.reponses.forEach((rep, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice';
+    btn.innerHTML = `<span class="choice-letter">${String.fromCharCode(65 + idx)}</span>${rep.texte}`;
+    btn.onclick = () => choisirReponse(tour, tourId, rep);
+    list.appendChild(btn);
+  });
+
+  panel.style.display = 'block';
+}
+
+// ─────────────────────────────────────────────────────────────
+// CHOIX D'UNE RÉPONSE
+// ─────────────────────────────────────────────────────────────
+function choisirReponse(tour, tourId, reponse) {
+  // Désactiver tous les boutons
+  document.querySelectorAll('.choice').forEach(b => b.disabled = true);
+  document.getElementById('choicesPanel').style.display = 'none';
+
+  // Afficher la réponse côté utilisateur
+  const messagesDiv = document.getElementById('messages');
+  const msg = document.createElement('div');
+  msg.className = 'msg user';
+  msg.innerHTML = `
+    <div class="msg-avatar">VOUS</div>
+    <div class="msg-bubble">${reponse.texte}</div>
+  `;
+  messagesDiv.appendChild(msg);
+  messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+  // Stocker la réponse
+  etatRoleplay.reponses.push({
+    tourId,
+    questionTexte: tour.client.texte,
+    reponseTexte: reponse.texte,
+    score: reponse.score,
+    feedback: reponse.feedback,
+    tags: reponse.tags
+  });
+  etatRoleplay.scoreTotal += reponse.score;
+  etatRoleplay.scoreMax += 2; // score max possible par tour = 2
+
+  // Afficher le feedback du coach
+  setTimeout(() => afficherFeedbackCoach(tourId, reponse), 600);
+
+  // Mettre à jour les stats
+  mettreAJourStats();
+
+  // Passer au tour suivant ou afficher le bilan
+  setTimeout(() => {
+    if (reponse.suivant) {
+      etatRoleplay.tourActuel = reponse.suivant;
+      afficherTour(reponse.suivant);
+    } else {
+      // Fin du roleplay
+      setTimeout(() => afficherBilan(), 1500);
+    }
+  }, 1800);
+}
+
+// ─────────────────────────────────────────────────────────────
+// FEEDBACK DU COACH
+// ─────────────────────────────────────────────────────────────
+function afficherFeedbackCoach(tourId, reponse) {
+  const fb = reponse.feedback;
+  const container = document.getElementById('feedbacks');
+
+  // Vider le message vide initial
+  if (container.querySelector('.feedback-empty')) {
+    container.innerHTML = '';
+  }
+
+  const card = document.createElement('div');
+  card.className = `feedback-card ${fb.type}`;
+  card.innerHTML = `
+    <div class="feedback-header">
+      <span class="feedback-tour">Tour ${tourId.replace('T', '')}</span>
+      <span class="feedback-note ${fb.type}">${fb.note}</span>
+    </div>
+    <div class="feedback-message">${fb.message}</div>
+    <div class="feedback-astuce"><strong>💡 Astuce :</strong> ${fb.astuce}</div>
+  `;
+  container.appendChild(card);
+  container.scrollTop = container.scrollHeight;
+}
+
+// ─────────────────────────────────────────────────────────────
+// MISE À JOUR DES STATS
+// ─────────────────────────────────────────────────────────────
+function mettreAJourStats() {
+  const totalTours = Object.keys(SCENARIO.tours).length;
+  const tourCourant = etatRoleplay.reponses.length;
+
+  document.getElementById('statTour').textContent = `${tourCourant}/${totalTours}`;
+  document.getElementById('progressFill').style.width = `${(tourCourant / totalTours) * 100}%`;
+
+  // Score = (somme des points obtenus) ramenée sur 20
+  const noteSur20 = etatRoleplay.scoreMax > 0
+    ? Math.max(0, Math.round(((etatRoleplay.scoreTotal + etatRoleplay.scoreMax) / (2 * etatRoleplay.scoreMax)) * 20 * 10) / 10)
+    : 0;
+  // (formule : on transpose [-2,+2] vers [0,20] : (score + max) / (2 * max) * 20)
+
+  const statScore = document.getElementById('statScore');
+  statScore.textContent = `${noteSur20}/20`;
+  statScore.className = 'stat-value ' + classeScoreSur20(noteSur20);
+
+  // Posture (qualitative)
+  let posture = '—';
+  if (tourCourant > 0) {
+    const moyenne = etatRoleplay.scoreTotal / tourCourant;
+    if (moyenne >= 1.5) posture = 'Très bonne';
+    else if (moyenne >= 0.5) posture = 'Bonne';
+    else if (moyenne >= -0.5) posture = 'À améliorer';
+    else posture = 'À retravailler';
+  }
+  document.getElementById('statPosture').textContent = posture;
+}
+
+function classeScoreSur20(n) {
+  if (n >= 16) return 'score-positive';
+  if (n >= 12) return 'score-neutral';
+  if (n >= 8) return 'score-warn';
+  return 'score-bad';
+}
+
+// ─────────────────────────────────────────────────────────────
+// BILAN FINAL
+// ─────────────────────────────────────────────────────────────
+function afficherBilan() {
+  document.getElementById('screen-roleplay').style.display = 'none';
+  document.getElementById('screen-final').style.display = 'block';
+
+  // Calcul de la note finale
+  const noteSur20 = etatRoleplay.scoreMax > 0
+    ? Math.max(0, Math.round(((etatRoleplay.scoreTotal + etatRoleplay.scoreMax) / (2 * etatRoleplay.scoreMax)) * 20 * 10) / 10)
+    : 0;
+
+  // Affichage du cercle
+  const circle = document.getElementById('finalScoreCircle');
+  document.getElementById('finalScoreValue').textContent = noteSur20;
+
+  let appreciationTitle, appreciationText, scoreClass;
+  if (noteSur20 >= 16) {
+    scoreClass = 'excellent';
+    appreciationTitle = '🌟 Excellent — Posture professionnelle exemplaire';
+    appreciationText = "Vos réponses témoignent d'une réelle maîtrise de la posture du gestionnaire de sinistres corporels : empathie, écoute active, précision juridique et engagement concret. Vous êtes prêt(e) à gérer ce type d'échange en autonomie. Continuez à cultiver cette qualité d'écoute, c'est elle qui fait la différence.";
+  } else if (noteSur20 >= 12) {
+    scoreClass = 'good';
+    appreciationTitle = '👍 Bon niveau — Vous êtes sur la bonne voie';
+    appreciationText = "Vous avez intégré les fondamentaux : empathie de premier contact, vocabulaire généralement adapté, structuration des engagements. Quelques tours méritent encore un peu d'attention — relisez les feedbacks du coach pour identifier vos axes de progression.";
+  } else if (noteSur20 >= 8) {
+    scoreClass = 'average';
+    appreciationTitle = '🔄 À consolider — Des bases à renforcer';
+    appreciationText = "Vous avez les bons réflexes par moments, mais d'autres réponses restent trop administratives ou imprécises. Le métier demande un équilibre constant entre rigueur juridique et qualité humaine. Reprenez le scénario en relisant attentivement les conseils du coach pour chaque tour.";
+  } else {
+    scoreClass = 'low';
+    appreciationTitle = "💡 Première découverte — C'est en pratiquant qu'on progresse";
+    appreciationText = "Ce roleplay vous a permis de découvrir les subtilités de l'accueil d'une victime corporelle. Pas d'inquiétude : ce sont des automatismes qui se construisent avec la pratique. Reprenez les conseils du coach un par un, et refaites le scénario : vous verrez votre score progresser nettement.";
+  }
+
+  circle.className = 'score-circle ' + scoreClass;
+  document.getElementById('finalAppreciationTitle').textContent = appreciationTitle;
+  document.getElementById('finalAppreciationText').textContent = appreciationText;
+
+  // Transcript
+  const tDiv = document.getElementById('finalTranscript');
+  tDiv.innerHTML = '';
+  etatRoleplay.reponses.forEach((rep, i) => {
+    const item = document.createElement('div');
+    item.className = `transcript-item ${rep.feedback.type}`;
+    item.innerHTML = `
+      <div class="transcript-tour">Tour ${i + 1} • ${rep.feedback.note}</div>
+      <div class="transcript-question">Mme LEFEBVRE : « ${rep.questionTexte} »</div>
+      <div class="transcript-response">Votre réponse : « ${rep.reponseTexte} »</div>
+      <div class="transcript-feedback"><strong>Coach :</strong> ${rep.feedback.message}</div>
+    `;
+    tDiv.appendChild(item);
+  });
+
+  // Stocker les données pour le PDF
+  etatRoleplay.bilanFinal = {
+    note: noteSur20,
+    appreciationTitle,
+    appreciationText,
+    scoreClass,
+    date: new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' })
+  };
+}
+
+// ─────────────────────────────────────────────────────────────
+// EXPORT PDF (via window.print)
+// ─────────────────────────────────────────────────────────────
+function exporterPDF() {
+  if (etatRoleplay.pdfDejaGenere) {
+    alert('Le PDF a déjà été généré pour cette session.');
+    return;
+  }
+  etatRoleplay.pdfDejaGenere = true;
+  setTimeout(() => window.print(), 100);
+}
+
+// ─────────────────────────────────────────────────────────────
+// REJOUER
+// ─────────────────────────────────────────────────────────────
+function recommencer() {
+  if (etatRoleplay.pdfDejaGenere) {
+    if (!confirm("⚠️ Vous avez déjà téléchargé le PDF de cette session. Vous pouvez refaire le roleplay pour vous entraîner, mais aucun nouveau PDF ne pourra être généré. Continuer ?")) return;
+  }
+  document.getElementById('screen-final').style.display = 'none';
+  document.getElementById('screen-intro').style.display = 'block';
+  // On garde pdfDejaGenere à true volontairement
+}
+
+// ─────────────────────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────────────────────
+hydraterAccueil();
+</script>
+
+</body>
+</html>
